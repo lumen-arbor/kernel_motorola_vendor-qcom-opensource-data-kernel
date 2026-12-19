@@ -6,12 +6,12 @@ def define_modules(target, variant):
     kernel_build_variant = "{}_{}".format(target, variant)
 
     deps = select({
-        "//build/kernel/kleaf:socrepo_true": ["//soc-repo:all_headers", "//soc-repo:{}/drivers/soc/qcom/smem".format(kernel_build_variant)],
-        "//build/kernel/kleaf:socrepo_false": ["//msm-kernel:all_headers"],
+        "//build/qcom_build_extensions:qtisocrepo_true": ["//soc-repo:all_headers", "//soc-repo:{}/drivers/soc/qcom/smem".format(kernel_build_variant)],
+        "//build/qcom_build_extensions:qtisocrepo_false": ["//msm-kernel:all_headers"],
     })
     kernel_build = select({
-        "//build/kernel/kleaf:socrepo_true": "//soc-repo:{}_base_kernel".format(kernel_build_variant),
-        "//build/kernel/kleaf:socrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
+        "//build/qcom_build_extensions:qtisocrepo_true": "//soc-repo:{}_base_kernel".format(kernel_build_variant),
+        "//build/qcom_build_extensions:qtisocrepo_false": "//msm-kernel:{}".format(kernel_build_variant),
     })
 
     ddk_module(
@@ -34,7 +34,7 @@ def define_modules(target, variant):
     pkg_files(
         name = kernel_build_variant + "_dist_files",
         srcs = [":{}_smem_mailbox".format(kernel_build_variant)],
-        visibility = ["//visibility:private"],
+        visibility = ["//soc-repo:__pkg__"],
         strip_prefix = strip_prefix.files_only(),
     )
 
